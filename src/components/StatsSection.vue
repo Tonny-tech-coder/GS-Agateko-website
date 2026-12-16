@@ -14,12 +14,14 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useSettings } from '../services/useSettings.js'
 
 const { t } = useI18n()
+const settings = useSettings()
 const stats = computed(() => [
-  { value: '500+', label: t('stats.students'), alt: false },
-  { value: '98%',  label: t('stats.graduation'), alt: true },
-  { value: '30+',  label: t('stats.years'), alt: false },
-  { value: '15+',  label: t('stats.awards'), alt: true }
+  { value: settings.value.stats.students,   label: t('stats.students'), alt: false },
+  { value: settings.value.stats.graduation, label: t('stats.graduation'), alt: true },
+  { value: settings.value.stats.years,      label: t('stats.years'), alt: false },
+  { value: settings.value.stats.awards,     label: t('stats.awards'), alt: true }
 ])
 </script>

@@ -3,7 +3,9 @@ export default {
     home: 'Home',
     about: 'About',
     programs: 'Programs',
-    testimonials: 'Testimonials',
+    events: 'Events',
+    admissions: 'Admissions',
+    gallery: 'Gallery',
     contact: 'Contact',
     signup: 'Sign up Now'
   },
@@ -13,7 +15,7 @@ export default {
     titleEnd: 'for Tomorrow',
     description: 'At GS Agateko, we believe in nurturing curiosity, creativity, and character. Join us in shaping the leaders of tomorrow through innovative education and a supportive community.',
     tagline: 'Learners today, leaders tomorrow.',
-    getStarted: 'Get Started',
+    registerNow: 'Register Now',
     learnMore: 'Learn More'
   },
   about: {
@@ -34,6 +36,9 @@ export default {
     awards: 'Award-Winning Programs'
   },
   programs: {
+    readMore: 'Read more',
+    showLess: 'Show less',
+    empty: 'Our programs will be listed here soon.',
     title: 'Our Programs',
     subtitle: 'Discover our comprehensive educational programs designed to unlock every student\'s potential.',
     academic: 'Academic Excellence',
@@ -42,19 +47,6 @@ export default {
     artsDesc: 'Creative programs in music, drama, visual arts and technology that foster self-expression and cultural appreciation.',
     sports: 'Sports & Athletics',
     sportsDesc: 'Comprehensive athletic programs that build teamwork, discipline, and physical fitness.'
-  },
-  testimonials: {
-    title: 'What Our Community Says',
-    subtitle: 'Hear from our students, parents, and alumni about their GS Agateko experience.',
-    test1: '"GS Agateko transformed my child\'s love for learning. The teachers are incredible and the community is so supportive."',
-    test1Name: 'Sarah M.',
-    test1Role: 'Parent',
-    test2: '"The opportunities I had at GS Agateko prepared me for university and beyond. I\'m forever grateful."',
-    test2Name: 'Johusa K.',
-    test2Role: 'Alumnus 2023',
-    test3: '"My daughter looks forward to school every day. The arts program has truly unlocked her creativity."',
-    test3Name: 'Mike T.',
-    test3Role: 'Parent'
   },
   contact: {
     title: 'Get In Touch',
@@ -81,6 +73,53 @@ export default {
     artsFooter: 'Arts',
     sportsFooter: 'Sports',
     rights: 'All rights reserved.'
+  },
+  news: {
+    title: 'Latest News from GS Agateko',
+    subtitle: "Stay updated with what's happening at our school.",
+    empty: 'No news yet. Please check back soon.',
+    back: '← Back to home',
+    notFound: 'This story could not be found.',
+    dismiss: 'Dismiss announcement'
+  },
+  forms: {
+    sending: 'Sending...',
+    messageSent: 'Thank you for your message! We will get back to you soon.',
+    sendFailed: 'Your message could not be sent. Please try again or call us.',
+    notConfigured: 'This form is not available yet. Please call or email the school.'
+  },
+  events: {
+    title: 'School Events & Calendar',
+    subtitle: 'Important dates for students and parents.',
+    empty: 'No upcoming events right now. Please check back soon.',
+    past: 'Past'
+  },
+  history: {
+    title: 'Our Rich History',
+    timeline: 'Our journey',
+    leaderTitle: 'Our School Leader',
+    since: 'Leading since'
+  },
+  gallery: {
+    title: 'Photo Gallery',
+    subtitle: 'Moments from life at GS Agateko.',
+    empty: 'No photos yet. Please check back soon.',
+    all: 'All',
+    close: 'Close photo',
+    prev: 'Previous photo',
+    next: 'Next photo',
+    open: 'View larger photo'
+  },
+  admissions: {
+    title: 'Admissions',
+    subtitle: 'How to join GS Agateko.',
+    deadline: 'Deadline',
+    stepsTitle: 'How to apply',
+    docsTitle: 'What to prepare',
+    feesTitle: 'Fees',
+    register: 'Register Now',
+    questions: 'Questions about admissions?',
+    contactUs: 'Contact us'
   },
   language: {
     en: 'English',

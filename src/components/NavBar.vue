@@ -9,13 +9,13 @@
             
             <!-- ADD YOUR LOGO HERE -->
             <img 
-              src="/src/assets/new home pic.png" 
+              src="/images/logo.webp" 
               alt="GS Agateko Logo" 
               class="w-8 h-8 lg:w-10 lg:h-10 rounded-full object-cover border border-gray-200 dark:border-gray-600" 
             />
             
             <!-- School Name -->
-            <span class="text-xl lg:text-2xl font-bold text-blue-800 dark:text-sky-400">
+            <span class="text-xl font-bold whitespace-nowrap text-blue-800 dark:text-sky-400">
               GS Agateko 
             </span>
             
@@ -23,7 +23,7 @@
         </div>
 
         <!-- Desktop nav -->
-        <div class="hidden md:flex space-x-8">
+        <div class="hidden xl:flex space-x-4 mx-4 text-sm whitespace-nowrap">
           <router-link
             v-for="link in links"
             :key="link.path"
@@ -81,10 +81,22 @@
             </svg>
           </button>
 
+          <!-- Admin access -->
+          <router-link
+            to="/admin"
+            class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition flex items-center gap-1.5"
+            aria-label="Admin area"
+            title="Admin"
+          >
+            <svg class="w-5 h-5 text-blue-800 dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3zm0 6a2 2 0 100 4 2 2 0 000-4zm-3.5 7.5a3.5 3.5 0 017 0" />
+            </svg>
+          </router-link>
+
           <!-- Hamburger -->
           <button
             @click.stop="showMobileMenu = !showMobileMenu"
-            class="md:hidden p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition"
+            class="xl:hidden p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition"
             aria-label="Toggle menu"
             :aria-expanded="showMobileMenu"
           >
@@ -100,7 +112,7 @@
     </div>
 
     <!-- Mobile Menu Drawer -->
-    <div v-if="showMobileMenu" class="md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
+    <div v-if="showMobileMenu" class="xl:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
       <div class="px-4 py-4 space-y-3">
         <router-link
           v-for="link in links"
@@ -127,7 +139,9 @@ const links = [
   { path: '/',             label: 'nav.home' },
   { path: '/about',        label: 'nav.about' },
   { path: '/programs',     label: 'nav.programs' },
-  { path: '/testimonials', label: 'nav.testimonials' },
+  { path: '/admissions',   label: 'nav.admissions' },
+  { path: '/events',       label: 'nav.events' },
+  { path: '/gallery',      label: 'nav.gallery' },
   { path: '/contact',      label: 'nav.contact' }
 ]
 
