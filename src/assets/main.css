@@ -4,3 +4,25 @@
 
 html { scroll-behavior: smooth; }
 section[id] { scroll-margin-top: 80px; }
+/* ---- Admin area building blocks ---- */
+@layer components {
+  .adm-input {
+    @apply w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg outline-none transition focus:ring-2 focus:ring-blue-800 dark:focus:ring-sky-400 focus:border-transparent;
+  }
+  .adm-label { @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1; }
+  .adm-btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-800 dark:focus-visible:ring-sky-400 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .adm-btn-primary { @apply bg-blue-800 text-white hover:bg-blue-900 dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-gray-900; }
+  .adm-btn-ghost { @apply bg-gray-100 text-gray-800 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600; }
+  .adm-btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+  .adm-card { @apply bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl; }
+}
+
+/* ---- Compact registration form fields ---- */
+@layer components {
+  .reg-input {
+    @apply w-full px-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white text-gray-900 dark:bg-gray-700 dark:text-white outline-none focus:ring-2 focus:ring-blue-500;
+  }
+  .reg-label { @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-0.5; }
+}

@@ -3,7 +3,9 @@ export default {
     home: 'Accueil',
     about: 'À propos',
     programs: 'Programmes',
-    testimonials: 'Témoignages',
+    events: 'Événements',
+    admissions: 'Admissions',
+    gallery: 'Galerie',
     contact: 'Contact',
     signup: 'Inscrivez-vous'
   },
@@ -13,7 +15,7 @@ export default {
     titleEnd: 'pour Demain',
     description: "Chez GS Agateko, nous croyons en la stimulation de la curiosité, de la créativité et du caractère. Rejoignez-nous pour former les leaders de demain grâce à une éducation innovante et une communauté solidaire.",
     tagline: 'Apprenants aujourd\'hui, leaders demain.',
-    getStarted: 'Commencer',
+    registerNow: 'S\'inscrire maintenant',
     learnMore: 'En savoir plus'
   },
   about: {
@@ -34,6 +36,9 @@ export default {
     awards: 'Programmes primés'
   },
   programs: {
+    readMore: 'Lire la suite',
+    showLess: 'Réduire',
+    empty: 'Nos programmes seront bientôt présentés ici.',
     title: 'Nos Programmes',
     subtitle: 'Découvrez nos programmes éducatifs complets conçus pour libérer le potentiel de chaque élève.',
     academic: "Excellence Académique",
@@ -42,19 +47,6 @@ export default {
     artsDesc: 'Programmes créatifs en musique, théâtre, arts visuels et technologie favorisant l\'expression personnelle et l\'appréciation culturelle.',
     sports: 'Sports & Athlétisme',
     sportsDesc: 'Programmes athlétiques complets qui développent le travail d\'équipe, la discipline et la condition physique.'
-  },
-  testimonials: {
-    title: "Ce que dit Notre Communauté",
-    subtitle: "Écoutez nos élèves, parents et anciens élèves parler de leur expérience à GS Agateko.",
-    test1: '"GS Agateko a transformé l\'amour de mon enfant pour l\'apprentissage. Les enseignants sont incroyables et la communauté est très solidaire."',
-    test1Name: 'Sarah M.',
-    test1Role: 'Parent',
-    test2: '"Les opportunités que j\'ai eues à GS Agateko m\'ont préparé pour l\'université et au-delà. Je suis éternellement reconnaissant."',
-    test2Name: 'Johusa K.',
-    test2Role: 'Ancien élève 2023',
-    test3: '"Ma fille a hâte d\'aller à l\'école chaque jour. Le programme artistique a vraiment libéré sa créativité."',
-    test3Name: 'Mike T.',
-    test3Role: 'Parent'
   },
   contact: {
     title: 'Contactez-nous',
@@ -81,6 +73,53 @@ export default {
     artsFooter: 'Arts',
     sportsFooter: 'Sports',
     rights: 'Tous droits réservés.'
+  },
+  news: {
+    title: "Dernières actualités de GS Agateko",
+    subtitle: "Restez informés de la vie de notre école.",
+    empty: "Aucune actualité pour le moment. Revenez bientôt.",
+    back: '← Retour à l\'accueil',
+    notFound: "Cet article est introuvable.",
+    dismiss: "Fermer l'annonce"
+  },
+  forms: {
+    sending: 'Envoi...',
+    messageSent: 'Merci pour votre message ! Nous vous répondrons bientôt.',
+    sendFailed: "Votre message n'a pas pu être envoyé. Veuillez réessayer ou nous appeler.",
+    notConfigured: "Ce formulaire n'est pas encore disponible. Veuillez appeler ou écrire à l'école."
+  },
+  events: {
+    title: 'Événements et calendrier de l\'école',
+    subtitle: 'Dates importantes pour les élèves et les parents.',
+    empty: 'Aucun événement à venir pour le moment. Revenez bientôt.',
+    past: 'Passé'
+  },
+  history: {
+    title: 'Notre riche histoire',
+    timeline: 'Notre parcours',
+    leaderTitle: 'Le responsable de notre école',
+    since: 'À la direction depuis'
+  },
+  gallery: {
+    title: 'Galerie photos',
+    subtitle: 'Des moments de la vie à GS Agateko.',
+    empty: 'Aucune photo pour le moment. Revenez bientôt.',
+    all: 'Toutes',
+    close: 'Fermer la photo',
+    prev: 'Photo précédente',
+    next: 'Photo suivante',
+    open: 'Voir la photo en grand'
+  },
+  admissions: {
+    title: 'Admissions',
+    subtitle: 'Comment rejoindre GS Agateko.',
+    deadline: 'Date limite',
+    stepsTitle: 'Comment postuler',
+    docsTitle: 'À préparer',
+    feesTitle: 'Frais',
+    register: "S'inscrire maintenant",
+    questions: "Des questions sur les admissions ?",
+    contactUs: 'Contactez-nous'
   },
   language: {
     en: 'Engli',

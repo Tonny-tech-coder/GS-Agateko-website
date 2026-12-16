@@ -22,8 +22,10 @@
               <label for="message" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ $t('contact.message') }}</label>
               <textarea id="message" v-model="form.message" rows="4" :placeholder="$t('contact.message')" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-800 dark:focus:ring-sky-400 focus:border-transparent outline-none transition" required></textarea>
             </div>
+            <input v-model="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+            <p v-if="feedback" role="status" class="text-sm font-medium" :class="feedbackOk ? 'text-green-700 dark:text-green-400' : 'text-red-600 dark:text-red-400'">{{ feedback }}</p>
             <button type="submit" :disabled="isSubmitting" class="w-full bg-gradient-to-r from-blue-800 to-sky-400 text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100">
-              {{ isSubmitting ? 'Sending...' : $t('contact.send') }}
+              {{ isSubmitting ? $t('forms.sending') : $t('contact.send') }}
             </button>
           </form>
         </div>
@@ -43,7 +45,7 @@
             </div>
             <div>
               <h4 class="font-semibold text-gray-900 dark:text-white">{{ $t('contact.address') }}</h4>
-              <p class="text-gray-600 dark:text-gray-400">Jali, Gasabo<br />KIGALI, Rwanda</p>
+              <p class="text-gray-600 dark:text-gray-400 whitespace-pre-line">{{ settings.contact.address }}</p>
             </div>
           </div>
 
@@ -55,7 +57,7 @@
             </div>
             <div>
               <h4 class="font-semibold text-gray-900 dark:text-white">{{ $t('contact.emailLabel') }}</h4>
-              <p class="text-gray-600 dark:text-gray-400">info@gsagateko.edu</p>
+              <p class="text-gray-600 dark:text-gray-400"><a :href="'mailto:' + settings.contact.email" class="hover:text-sky-500">{{ settings.contact.email }}</a></p>
             </div>
           </div>
 
@@ -67,7 +69,7 @@
             </div>
             <div>
               <h4 class="font-semibold text-gray-900 dark:text-white">{{ $t('contact.phone') }}</h4>
-              <p class="text-gray-600 dark:text-gray-400">0727023878</p>
+              <p class="text-gray-600 dark:text-gray-400"><a :href="'tel:' + settings.contact.phone" class="hover:text-sky-500">{{ settings.contact.phone }}</a></p>
             </div>
           </div>
         </div>
@@ -78,16 +80,30 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { api } from '../services/api.js'
+import { useSettings } from '../services/useSettings.js'
 
+const { t } = useI18n()
+const settings = useSettings()
 const isSubmitting = ref(false)
 const form = ref({ name: '', email: '', message: '' })
+const honeypot = ref('')
+const feedback = ref('')
+const feedbackOk = ref(false)
 
 async function handleSubmit() {
+  if (honeypot.value) return // bots fill the hidden field; people never see it
   isSubmitting.value = true
+  feedback.value = ''
   try {
-    await new Promise(r => setTimeout(r, 600))
-    alert('Thank you for your message! We will get back to you soon.')
+    await api.submitMessage(form.value)
+    feedbackOk.value = true
+    feedback.value = t('forms.messageSent')
     form.value = { name: '', email: '', message: '' }
+  } catch (e) {
+    feedbackOk.value = false
+    feedback.value = e.message.startsWith('NOT_CONFIGURED') ? t('forms.notConfigured') : t('forms.sendFailed')
   } finally {
     isSubmitting.value = false
   }

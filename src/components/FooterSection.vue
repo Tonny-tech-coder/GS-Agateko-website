@@ -9,25 +9,25 @@
         <div>
           <h4 class="font-semibold mb-2">{{ $t('footer.quickLinks') }}</h4>
           <ul class="space-y-1 text-gray-400">
-            <li><a href="#about" class="hover:text-sky-400 transition">{{ $t('footer.aboutUs') }}</a></li>
-            <li><a href="#programs" class="hover:text-sky-400 transition">{{ $t('footer.programsLink') }}</a></li>
-            <li><a href="#contact" class="hover:text-sky-400 transition">{{ $t('footer.contactLink') }}</a></li>
+            <li><router-link to="/about" class="hover:text-sky-400 transition">{{ $t('footer.aboutUs') }}</router-link></li>
+            <li><router-link to="/programs" class="hover:text-sky-400 transition">{{ $t('footer.programsLink') }}</router-link></li>
+            <li><router-link to="/contact" class="hover:text-sky-400 transition">{{ $t('footer.contactLink') }}</router-link></li>
           </ul>
         </div>
         <div>
           <h4 class="font-semibold mb-2">{{ $t('footer.programsFooter') }}</h4>
           <ul class="space-y-1 text-gray-400">
-            <li><a href="#programs" class="hover:text-sky-400 transition">{{ $t('footer.academics') }}</a></li>
-            <li><a href="#programs" class="hover:text-sky-400 transition">{{ $t('footer.artsFooter') }}</a></li>
-            <li><a href="#programs" class="hover:text-sky-400 transition">{{ $t('footer.sportsFooter') }}</a></li>
+            <li><router-link to="/programs" class="hover:text-sky-400 transition">{{ $t('footer.academics') }}</router-link></li>
+            <li><router-link to="/programs" class="hover:text-sky-400 transition">{{ $t('footer.artsFooter') }}</router-link></li>
+            <li><router-link to="/programs" class="hover:text-sky-400 transition">{{ $t('footer.sportsFooter') }}</router-link></li>
           </ul>
         </div>
         <div>
           <h4 class="font-semibold mb-2">{{ $t('contact.info') }}</h4>
           <ul class="space-y-1 text-gray-400">
-            <li>info@gsagateko.edu</li>
-            <li>0727023878</li>
-            <li>Jali, Gasabo KIGALI</li>
+            <li>{{ settings.contact.email }}</li>
+            <li>{{ settings.contact.phone }}</li>
+            <li class="whitespace-pre-line">{{ settings.contact.address }}</li>
           </ul>
         </div>
       </div>
@@ -39,5 +39,8 @@
 </template>
 
 <script setup>
+import { useSettings } from '../services/useSettings.js'
+
+const settings = useSettings()
 const currentYear = new Date().getFullYear()
 </script>

@@ -1,30 +1,19 @@
 import './assets/main.css'
 
 import { createApp } from 'vue'
-import { createI18n } from 'vue-i18n'
 
 import App from './App.vue'
 import router from './router'
+import { i18n } from './i18n.js'
 
-// Import language files
-import en from './locales/en.js'
-import fr from './locales/fr.js'
-import rw from './locales/rw.js'
-
-// Create i18n instance
-const i18n = createI18n({
-  legacy: false,
-  locale: localStorage.getItem('locale') || 'en',
-  fallbackLocale: 'en',
-  messages: {
-    en,
-    fr,
-    rw
-  }
-})
+// Apply the saved theme before the first paint so the admin area (which has no navbar) is themed too.
+const savedTheme = localStorage.getItem('theme')
+if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+  document.documentElement.classList.add('dark')
+}
 
 const app = createApp(App)
 
 app.use(i18n)
-app.use(router) 
+app.use(router)
 app.mount('#app')
